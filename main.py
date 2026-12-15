@@ -350,11 +350,19 @@ def run_webhook_server():
 
     load_dotenv()
     port = int(os.getenv("WEBHOOK_PORT", 8443))
+    secret = os.getenv("TELEGRAM_WEBHOOK_SECRET", "")
+    if not secret:
+        logger.warning("TELEGRAM_WEBHOOK_SECRET not set: anyone who finds the URL can send fake feedback.")
 
     class WebhookHandler(BaseHTTPRequestHandler):
         def do_POST(self):
             if self.path != "/webhook":
                 self.send_response(404)
+                self.end_headers()
+                return
+            # Telegram echoes the secret given to setWebhook in this header; reject anything else.
+            if secret and self.headers.get("X-Telegram-Bot-Api-Secret-Token") != secret:
+                self.send_response(403)
                 self.end_headers()
                 return
             length = int(self.headers.get("Content-Length", 0))
@@ -385,9 +393,13 @@ def set_telegram_webhook():
         logger.error("TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_URL must be set in .env")
         return
     webhook_endpoint = f"{url.rstrip('/')}/webhook"
+    payload = {"url": webhook_endpoint}
+    secret = os.getenv("TELEGRAM_WEBHOOK_SECRET", "")
+    if secret:
+        payload["secret_token"] = secret
     resp = req.post(
         f"https://api.telegram.org/bot{token}/setWebhook",
-        json={"url": webhook_endpoint},
+        json=payload,
     )
     logger.info(f"setWebhook response: {resp.json()}")
 

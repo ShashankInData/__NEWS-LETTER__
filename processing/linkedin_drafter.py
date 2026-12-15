@@ -269,7 +269,7 @@ def generate_drafts(
         client = OpenAI(api_key=api_key)
 
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model=os.getenv("LINKEDIN_MODEL", "gpt-4o"),
             max_tokens=3000,
             temperature=0.85,
             messages=[
@@ -372,7 +372,7 @@ Return ONLY valid JSON:
         client = OpenAI(api_key=api_key)
 
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model=os.getenv("LINKEDIN_MODEL", "gpt-4o"),
             max_tokens=2000,
             temperature=0.75,
             messages=[

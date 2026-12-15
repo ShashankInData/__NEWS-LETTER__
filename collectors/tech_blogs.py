@@ -20,11 +20,13 @@ class TechBlogCollector(BaseCollector):
         "ai.meta.com": "Meta AI",
         "mistral.ai": "Mistral AI",
         "deepmind.google": "Google DeepMind",
+        "huggingface.co": "Hugging Face",
     }
 
     def __init__(self, config: dict, topic_tags: List[str]):
         super().__init__(config, topic_tags)
         self.rss_feeds = config.get("rss_feeds", [])
+        self.require_tag_match = config.get("require_tag_match", False)
 
     def _get_blog_name(self, feed_url: str) -> str:
         for domain, name in self.BLOG_NAMES.items():
@@ -54,7 +56,9 @@ class TechBlogCollector(BaseCollector):
                     full_text = f"{title} {summary}"
                     matched_tags = self.matches_topics(full_text)
 
-                    if not matched_tags:
+                    # Official AI-lab blogs are on-topic by definition; launch posts rarely
+                    # mention tags like 'RAG', so keep them unless require_tag_match is set.
+                    if not matched_tags and self.require_tag_match:
                         continue
 
                     # Parse published date

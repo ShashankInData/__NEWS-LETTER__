@@ -1,3 +1,4 @@
+import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -59,6 +60,7 @@ class BaseCollector(ABC):
         text_lower = text.lower()
         matched = []
         for tag in self.topic_tags:
-            if tag in text_lower:
+            # Case-insensitive, whole words only: 'RAG' must not match 'storage' or 'average'.
+            if re.search(r"(?<![a-z0-9])" + re.escape(tag.lower()) + r"(?![a-z0-9])", text_lower):
                 matched.append(tag)
         return matched
