@@ -13,6 +13,7 @@ is reserved for actual thinking, not grunt work.
 
 import anthropic
 import json
+import os
 import logging
 from typing import List
 
@@ -101,7 +102,7 @@ def generate_analysis(
         client = anthropic.Anthropic(api_key=api_key)
 
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=os.getenv("ANALYSIS_MODEL", "claude-sonnet-5-5"),
             max_tokens=2500,
             system=ANALYSIS_SYSTEM_PROMPT,
             messages=[{"role": "user", "content": user_message}],

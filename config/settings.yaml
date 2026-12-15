@@ -30,15 +30,14 @@ sources:
   twitter:
     method: apify  # apify | nitter_rss
     accounts:
-      - kaborepat
+      - karpathy
       - ylecun
       - AndrewYNg
       - sama
-      - ClementDelworAI
+      - ClementDelangue
       - _jasonwei
       - hardmaru
       - AravSrinivas
-      - emaborevich
     search_terms:
       - "LLM fine-tuning"
       - "RAG pipeline"
@@ -59,11 +58,11 @@ sources:
 
   tech_blogs:
     rss_feeds:
-      - https://openai.com/blog/rss.xml
-      - https://www.anthropic.com/research/rss.xml
+      - https://openai.com/news/rss.xml
       - https://blog.google/technology/ai/rss/
-      - https://ai.meta.com/blog/rss/
-      - https://mistral.ai/feed.xml
+      - https://deepmind.google/blog/rss.xml
+      - https://huggingface.co/blog/feed.xml
+      # Anthropic, Meta AI and Mistral no longer publish working RSS feeds (checked Dec 2026)
 
 delivery:
   email:
